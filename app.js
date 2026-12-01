@@ -130,7 +130,8 @@
     $("block-name").textContent=state.current.name;
     $("block-id").textContent=state.current.id;
     const urls=textureUrls(state.current.texture);let sourceIndex=0;
-    img.crossOrigin="anonymous";
+    // Display images without CORS mode: cross-origin image display does not require canvas access.
+    img.removeAttribute("crossorigin");
     img.hidden=false;
     img.onerror=()=>{
       sourceIndex++;
@@ -215,16 +216,26 @@
       showScreen("colorle-screen");
       return;
     }
-    $("colorle-target-swatch").style.background = state.colorleTarget.color;
+    paintColorleCube("colorle-target-swatch", state.colorleTarget.color);
     $("colorle-target-hex").textContent = state.colorleTarget.color;
     showScreen("colorle-screen");
   }
+  function paintColorleCube(id, color) {
+    const cube = $(id);
+    cube.style.setProperty("--block-color", color);
+    cube.style.setProperty("--block-color-dark", shadeHex(color, 0.68));
+    cube.style.setProperty("--block-color-light", shadeHex(color, 1.22));
+  }
+  function shadeHex(hex, factor) {
+    return rgbToHex(hexToRgb(hex).map(channel => channel * factor));
+  }
+
   function finishColorle(won) {
     state.colorleFinished = true;
     $("colorle-submit").disabled = true;
     $("colorle-reveal-name").textContent = state.colorleTarget.name;
     $("colorle-reveal-id").textContent = state.colorleTarget.id;
-    $("colorle-reveal-swatch").style.background = state.colorleTarget.color;
+    paintColorleCube("colorle-reveal-swatch", state.colorleTarget.color);
     $("colorle-finish-title").textContent = won ? "Richtig geraten!" : "Das war der gesuchte Block";
     $("colorle-status").textContent = won
       ? "Du hast den Block in " + state.colorleGuesses.length + " Versuch(en) gefunden."
