@@ -2,7 +2,12 @@
 
 Mobile-friendly collection of Minecraft mini-games for Minecraft Java Edition 26.3.
 
-## Version 0.7.0
+## Version 0.7.1
+- Fixed block image display by loading visible texture images without unnecessary cross-origin canvas restrictions.
+- Colorle now displays the mystery color as a Minecraft-style 3D block instead of a plain flat square.
+- The revealed answer uses the same block-style color preview.
+
+## Previous version: 0.7.0
 
 See [GAME_CONTENT.md](GAME_CONTENT.md) for the complete block list and all 50 Krillion questions with accepted answers and rarity tiers.
 - Expanded Guess the Block to the complete 26.3 vanilla block registry (1,286 block types; individual blockstates are not separate entries).
