@@ -65,3 +65,20 @@ body:after{content:"";position:fixed;left:0;right:0;bottom:0;height:18vh;pointer
 .colorle-reveal .colorle-block-cube:before{top:-10px;height:10px}
 .colorle-reveal .colorle-block-cube:after{right:-10px;width:10px}
 @media(max-width:520px){.colorle-block-cube{width:76px;height:76px;flex-basis:76px}}
+
+
+/* Version 0.8.0 — stronger texture visibility and a clear 3D Colorle block */
+.block-image-wrap{min-height:260px}
+.block-image-wrap img{display:block!important;visibility:visible;opacity:1;width:256px;height:256px;max-width:100%;max-height:100%;object-fit:contain;image-rendering:pixelated;image-rendering:crisp-edges}
+.block-image-wrap img[hidden]{display:none!important}
+#texture-error[hidden]{display:none!important}
+.colorle-target-card{min-height:142px;overflow:visible}
+.colorle-block-cube{position:relative;isolation:isolate;width:92px;height:92px;flex:0 0 92px;margin:20px 20px 0 0;border:0!important;border-radius:0!important;background:var(--block-color)!important;box-shadow:inset 0 0 0 1px #ffffff22,0 8px 18px #0005!important}
+.colorle-block-cube:before{content:"";position:absolute;z-index:-1;left:0;right:0;top:-23px;height:24px;background:var(--block-color-light);clip-path:polygon(0 100%,50% 0,100% 100%)}
+.colorle-block-cube:after{content:"";position:absolute;z-index:-1;top:0;right:-20px;width:20px;height:100%;background:var(--block-color-dark);clip-path:polygon(0 0,100% 12px,100% calc(100% - 12px),0 100%)}
+.colorle-guess-row{grid-template-columns:42px minmax(0,1fr) auto}
+.colorle-guess-swatch.colorle-block-cube{width:30px;height:30px;flex-basis:30px;margin:7px 7px 0 0}
+.colorle-guess-swatch.colorle-block-cube:before{top:-8px;height:8px}
+.colorle-guess-swatch.colorle-block-cube:after{right:-7px;width:7px}
+.colorle-reveal .colorle-block-cube{margin:10px 12px 0 0}
+@media(max-width:520px){.colorle-block-cube{width:76px;height:76px;flex-basis:76px}.colorle-target-card{gap:12px}.colorle-guess-row{grid-template-columns:38px minmax(0,1fr) auto}}
