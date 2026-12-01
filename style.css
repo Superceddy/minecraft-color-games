@@ -74,8 +74,8 @@ body:after{content:"";position:fixed;left:0;right:0;bottom:0;height:18vh;pointer
 #texture-error[hidden]{display:none!important}
 .colorle-target-card{min-height:142px;overflow:visible}
 .colorle-block-cube{position:relative;isolation:isolate;width:92px;height:92px;flex:0 0 92px;margin:20px 20px 0 0;border:0!important;border-radius:0!important;background:var(--block-color)!important;box-shadow:inset 0 0 0 1px #ffffff22,0 8px 18px #0005!important}
-.colorle-block-cube:before{content:"";position:absolute;z-index:-1;left:0;right:0;top:-23px;height:24px;background:var(--block-color-light);clip-path:polygon(0 100%,50% 0,100% 100%)}
-.colorle-block-cube:after{content:"";position:absolute;z-index:-1;top:0;right:-20px;width:20px;height:100%;background:var(--block-color-dark);clip-path:polygon(0 0,100% 12px,100% calc(100% - 12px),0 100%)}
+.colorle-block-cube:before{content:"";position:absolute;z-index:2;left:0;right:0;top:-23px;height:24px;background:var(--block-color-light);clip-path:polygon(0 100%,50% 0,100% 100%)}
+.colorle-block-cube:after{content:"";position:absolute;z-index:2;top:0;right:-20px;width:20px;height:100%;background:var(--block-color-dark);clip-path:polygon(0 0,100% 12px,100% calc(100% - 12px),0 100%)}
 .colorle-guess-row{grid-template-columns:42px minmax(0,1fr) auto}
 .colorle-guess-swatch.colorle-block-cube{width:30px;height:30px;flex-basis:30px;margin:7px 7px 0 0}
 .colorle-guess-swatch.colorle-block-cube:before{top:-8px;height:8px}
