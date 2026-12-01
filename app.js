@@ -13,7 +13,11 @@
     const urls = [];
     for (const name of names) {
       if (!name) continue;
+      // "latest" is served from the same versioned asset mirror and is a useful
+      // fallback if a browser/CDN has cached an older version-specific path.
+      urls.push(`https://mcasset.cloud/latest/assets/minecraft/textures/block/${name}.png`);
       urls.push(`https://mcasset.cloud/26.3/assets/minecraft/textures/block/${name}.png`);
+      urls.push(`https://mcasset.cloud/latest/assets/minecraft/textures/item/${name}.png`);
       urls.push(`https://mcasset.cloud/26.3/assets/minecraft/textures/item/${name}.png`);
     }
     return [...new Set(urls)];
@@ -136,7 +140,12 @@
     img.onerror=()=>{
       sourceIndex++;
       if(sourceIndex<urls.length){img.src=urls[sourceIndex];}
-      else{img.hidden=true;error.hidden=false;submit.disabled=false;}
+      else{
+        img.hidden=true;
+        error.hidden=false;
+        error.textContent="Textur konnte nicht geladen werden. Bitte prüfe deine Internetverbindung.";
+        submit.disabled=false;
+      }
     };
     img.onload=()=>{img.hidden=false;error.hidden=true;submit.disabled=false;};
     if(urls.length){img.src=urls[0];}else{img.hidden=true;error.hidden=false;submit.disabled=false;}
@@ -222,12 +231,15 @@
   }
   function paintColorleCube(id, color) {
     const cube = $(id);
-    cube.style.setProperty("--block-color", color);
-    cube.style.setProperty("--block-color-dark", shadeHex(color, 0.68));
-    cube.style.setProperty("--block-color-light", shadeHex(color, 1.22));
+    paintColorleCubeForElement(cube, color);
   }
   function shadeHex(hex, factor) {
     return rgbToHex(hexToRgb(hex).map(channel => channel * factor));
+  }
+  function paintColorleCubeForElement(cube, color) {
+    cube.style.setProperty("--block-color", color);
+    cube.style.setProperty("--block-color-dark", shadeHex(color, 0.62));
+    cube.style.setProperty("--block-color-light", shadeHex(color, 1.28));
   }
 
   function finishColorle(won) {
@@ -271,8 +283,8 @@
     const row = document.createElement("div");
     row.className = "colorle-guess-row";
     const swatch = document.createElement("span");
-    swatch.className = "colorle-guess-swatch";
-    swatch.style.background = color;
+    swatch.className = "colorle-guess-swatch colorle-block-cube";
+    paintColorleCubeForElement(swatch, color);
     const name = document.createElement("strong");
     name.textContent = block.name;
     const score = document.createElement("span");
