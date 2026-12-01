@@ -54,3 +54,14 @@ body:after{content:"";position:fixed;left:0;right:0;bottom:0;height:18vh;pointer
 .colorle-reveal small{margin-top:4px;color:#91a392;font:9px var(--mono)}
 .colorle-finish .submit-guess{margin:0}
 @media(max-width:520px){.colorle-target-swatch{width:76px;height:76px;flex-basis:76px}.colorle-input-wrap{grid-template-columns:1fr}.colorle-input-wrap .submit-guess{min-height:45px}.colorle-guess-row{grid-template-columns:30px minmax(0,1fr) auto;gap:7px}}
+
+
+/* Version 0.7.1 — reliable image display and Minecraft-style Colorle color cube */
+.block-image-wrap img{display:block;object-fit:contain;image-rendering:pixelated;image-rendering:crisp-edges}
+.colorle-block-cube{--block-color:#777777;--block-color-dark:#505050;--block-color-light:#999999;position:relative;display:block;flex:0 0 96px;width:96px;height:96px;background:var(--block-color);border:0!important;border-radius:2px!important;box-shadow:inset -7px -7px 0 var(--block-color-dark),inset 7px 7px 0 var(--block-color-light),0 8px 18px #0005!important;image-rendering:pixelated}
+.colorle-block-cube:before{content:"";position:absolute;left:0;right:0;top:-18px;height:18px;background:var(--block-color-light);clip-path:polygon(0 100%,50% 0,100% 100%);filter:brightness(1.04)}
+.colorle-block-cube:after{content:"";position:absolute;top:0;right:-18px;width:18px;height:100%;background:var(--block-color-dark);clip-path:polygon(0 0,100% 18px,100% calc(100% - 18px),0 100%)}
+.colorle-reveal .colorle-block-cube{width:48px;height:48px;flex-basis:48px;box-shadow:inset -4px -4px 0 var(--block-color-dark),inset 4px 4px 0 var(--block-color-light),0 5px 12px #0005!important}
+.colorle-reveal .colorle-block-cube:before{top:-10px;height:10px}
+.colorle-reveal .colorle-block-cube:after{right:-10px;width:10px}
+@media(max-width:520px){.colorle-block-cube{width:76px;height:76px;flex-basis:76px}}
