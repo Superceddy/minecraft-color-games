@@ -107,3 +107,6 @@ body:after{content:"";position:fixed;left:0;right:0;bottom:0;height:18vh;pointer
 .palette-result p{font-size:11px;line-height:1.6;color:var(--muted)}
 .palette-result .text-button{display:block}
 @media(max-width:760px){.palette-game-layout{grid-template-columns:1fr}.palette-options{grid-template-columns:repeat(2,minmax(0,1fr))}.mosaic-frame{min-height:0;padding:10px}#palette-canvas{width:min(100%,256px)}}
+
+@media(min-width:900px){.game-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.palette-option-image{image-rendering:pixelated}
