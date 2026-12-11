@@ -90,11 +90,10 @@
     canvas.width=256;canvas.height=256;
     const pattern=patterns[Math.floor(Math.random()*patterns.length)];
     const rows=pattern.map(row=>row.padEnd(16,"."));
-    const bg=state.answer[0]._paletteTexture;
-    ctx.fillStyle=bg.color;ctx.fillRect(0,0,256,256);
+    ctx.fillStyle="#101812";ctx.fillRect(0,0,256,256);
     for(let y=0;y<16;y++)for(let x=0;x<16;x++){
       const ch=rows[y][x];if(ch===".")continue;
-      const index=(Number(ch)-1)%state.answer.length;
+      const index=(Number(ch)-1+((x*3+y*2)%state.answer.length))%state.answer.length;
       const block=state.answer[index],t=block._paletteTexture;
       if(t.img)ctx.drawImage(t.img,x*16,y*16,16,16);
       else{ctx.fillStyle=t.color;ctx.fillRect(x*16,y*16,16,16);}
