@@ -44,6 +44,10 @@
             <div class="game-art palette-art"><div class="palette-circles"><i></i><i></i><i></i><i></i></div><span>6 VERSUCHE</span></div>
             <div class="game-info"><div class="game-title-row"><h3>Colorle</h3><span class="play-arrow">↗</span></div><p>Erkenne den Minecraft-Block nur anhand seiner Farbe. Du hast sechs Versuche.</p><div class="game-tags"><span>FARBRÄTSEL</span><span>SOLO</span></div></div>
           </button>
+          <button type="button" class="game-card palette-game-card" id="start-palette" onclick="window.startPaletteGame()">
+            <div class="game-art block-mosaic-art"><span class="mosaic-chip"></span><span class="mosaic-chip"></span><span class="mosaic-chip"></span><span class="mosaic-chip"></span><b>PIXEL ART</b></div>
+            <div class="game-info"><div class="game-title-row"><h3>Guess the Block Palette</h3><span class="play-arrow">↗</span></div><p>Erkenne die fünf Minecraft-Blöcke, aus denen ein Pixelbild zusammengesetzt wurde.</p><div class="game-tags"><span>BLOCK-QUIZ</span><span>SOLO</span></div></div>
+          </button>
           <div class="game-card locked">
             <div class="game-art compare-art"><div class="compare-swatch"></div><div class="compare-swatch"></div><span>COMING SOON</span></div>
             <div class="game-info"><div class="game-title-row"><h3>Which is darker?</h3><span class="lock-icon">⌑</span></div><p>Vergleiche zwei Blöcke und entscheide, welcher dunkler ist.</p><div class="game-tags"><span>VERGLEICH</span><span>BALD</span></div></div>
@@ -126,6 +130,29 @@
           </div>
         </div>
       </section>
+      <section id="palette-screen" class="screen">
+        <div class="game-topline"><button class="back-button" id="palette-home">← Zurück</button><div class="round-label">BILD <b id="palette-round">1</b></div><div class="score-label">PUNKTE <b id="palette-score">0</b></div></div>
+        <div class="palette-game-layout">
+          <section class="challenge-panel palette-challenge">
+            <span class="eyebrow">GUESS THE BLOCK PALETTE</span>
+            <h2>Welche Blöcke stecken in diesem <em>Pixelbild</em>?</h2>
+            <p class="palette-instructions">Das Bild besteht aus Minecraft-Blocktexturen. Wähle rechts genau die fünf Blöcke aus, die verwendet wurden.</p>
+            <div class="mosaic-frame"><canvas id="palette-canvas" width="256" height="256" aria-label="Pixelbild aus Minecraft-Blocktexturen"></canvas></div>
+            <p id="palette-status" class="small-note" aria-live="polite">Lade Blocktexturen …</p>
+          </section>
+          <section class="answer-panel palette-answer">
+            <div class="answer-head"><div><span class="eyebrow">DEINE AUSWAHL</span><h3>Finde die fünf Blöcke</h3></div><div class="round-points"><b>5</b><span>BLÖCKE</span></div></div>
+            <p id="palette-selected-count" class="palette-selected-count">0/5 ausgewählt</p>
+            <div id="palette-options" class="palette-options"></div>
+            <button class="submit-guess" id="palette-check">AUSWAHL PRÜFEN →</button>
+            <div id="palette-result" class="palette-result" hidden>
+              <h3 id="palette-result-title"></h3><p id="palette-result-copy"></p>
+              <button class="submit-guess" id="palette-next">NÄCHSTES BILD →</button>
+              <button class="text-button" id="palette-new">Punktestand zurücksetzen ↻</button>
+            </div>
+          </section>
+        </div>
+      </section>
       <section id="leaderboard-screen" class="screen">
         <div class="section-heading"><div><span class="eyebrow">HALL OF FAME</span><h2 id="leaderboard-title">Rangliste</h2></div><button class="back-button" id="leaderboard-back">← Zurück</button></div>
         <div id="full-leaderboard" class="leaderboard-list full-list"></div>
@@ -137,5 +164,6 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
   <script src="blocks.js?v=0.8.0"></script>
   <script src="app.js?v=0.8.0"></script>
+  <script src="palette-game.js?v=0.9.0"></script>
 </body>
 </html>
