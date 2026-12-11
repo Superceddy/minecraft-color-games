@@ -32,7 +32,7 @@
           for(let i=0;i<p.length;i+=4){const a=p[i+3]/255;if(a<.1)continue;r+=p[i]*a;g+=p[i+1]*a;b+=p[i+2]*a;w+=a;}
           if(w) color=rgbHex([r/w,g/w,b/w]);
         }
-        const item={img,color:color||"#777777"};
+        const item={img,color:color||"#777777",url};
         textureCache.set(block.id,item);return item;
       } catch(e) {}
     }
@@ -48,7 +48,7 @@
     for(const block of pool){
       const texture=await getTexture(block);
       if(texture.img || block.color){usable.push({...block,_paletteTexture:texture});}
-      if(usable.length>=80) break;
+      if(usable.length>=12) break;
     }
     return usable;
   }
@@ -69,7 +69,7 @@
       const card=document.createElement("button");card.type="button";card.className="palette-option";
       card.setAttribute("aria-pressed","false");
       const tile=document.createElement("span");tile.className="palette-option-image";
-      if(block._paletteTexture.img) tile.style.backgroundImage="url('"+urls(block.texture)[0]+"')";
+      if(block._paletteTexture.img) tile.style.backgroundImage="url('"+block._paletteTexture.url+"')";
       else tile.style.backgroundColor=block._paletteTexture.color;
       const name=document.createElement("span");name.textContent=block.name;
       card.append(tile,name);
